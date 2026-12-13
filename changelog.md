@@ -1,36 +1,79 @@
-# Release Notes — LocationJoystick (v5.0.0)
+# Changelog
 
-Major generation release combining a ground-up **"Obsidian Telemetry"** visual redesign, custom bundled typography, a new adaptive launcher icon, realistic road routing, overlay HUD upgrades, environmental sensor coupling, hardened end-to-end security, and a next-generation **Xposed API 102** simulation engine.
+All notable changes to **FuckSolidExplorer** will be documented in this file.
 
----
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 🚀 Version 5.0.0
+## [2.1] - 2026-12-13
 
-### Design, Typography & Launcher Identity
-- **"Obsidian Telemetry" Redesign**: Completely rebuilt every screen, submenu, modal sheet, and dialog with layered deep-obsidian OLED surfaces, hairline rim lighting, high-contrast status indicators, and consistent Material 3 geometry.
-- **New Adaptive Launcher Icon**: Redesigned app icon with layered obsidian/cyan/gold telemetry styling, rounded/squircle/circle raster mipmaps across all densities, dedicated Android 13+ Material You monochrome theming, and a flicker-free obsidian cold-start splash screen.
-- **Optimized Bundled Typography**: Embedded **Plus Jakarta Sans** across the entire UI hierarchy for sharp readability and **JetBrains Mono** for live coordinates, version badges, slider readouts, timestamps, and telemetry metrics.
+### Added
+- Integrated **XposedServiceHelper (libxposed API 102)** for accurate module activation and scope detection (`ACTIVE` / `NO SCOPE` / `INACTIVE`).
+- Added persistent spoofed **Device ID** storage via `RemotePreferences`, including a `NEW ID` randomization button in the Status App.
+- Added a 3-second Matrix decryption animation in the *About Solid Explorer* tab, displaying License Status (`Patched by fzer0x ❤️`), Device ID, and User ID (`0xFZER0X`).
 
-### Navigation, Road Routing & Overlay Controls
-- **Street & Footpath Routing Engine**: Added one-click **"Snap to Roads"** with selectable **Walk / Bike / Car** routing profiles so routes follow real footpaths and streets, complete with natural corner deceleration and brief intersection pauses.
-- **HUD Speed Presets & Auto-Walk Lock**: Added a compact 1-tap speed preset pill (**5 · 10 · 18 · 50 km/h**) and **Auto-Walk / Direction Lock** directly on the floating joystick overlay so you can lock movement hands-free.
-- **Saved Route Library & GPX 1.1 Export**: Save, rename, sort, and load custom routes locally, plus export and share any route as a standard `.gpx` file via the Android Share Sheet.
-- **Quick-Settings Tile & Notification Controls**: Added a native Android Quick-Settings Tile and interactive foreground-notification actions (**Pause / Resume · Hide / Show HUD · Stop**) for instant control without opening the app.
+### Fixed
+- Fixed the Status App incorrectly displaying `INACTIVE` due to legacy self-hooking under libxposed API 102.
+- Restored the missing module description in **LSPosed Manager** via `android:description` in `AndroidManifest.xml` and cleaned up `META-INF/xposed/module.prop`.
+- Fixed License Status and User ID incorrectly displaying as *Unknown* in the *About Solid Explorer* tab.
+- Fixed GitHub API rate-limit issues by replacing repeated requests with 15-minute local caching.
 
-### Core Architecture & Compatibility
-- **API 102 Engine Migration**: Rebuilt the core runtime to fully align with modern Xposed API 102 specifications, including native framework service integration and seamless hot-reload support.
-- **Modern Android Support**: Verified support across Android 14, 15, and 16 (including strict SELinux Enforcing environments) with forward compatibility for upcoming releases.
-- **Low-Latency State Synchronization**: Lock-free cross-process state delivery and native remote configuration sync without legacy world-readable storage.
+### Changed
+- Optimized `MatrixBackground` rendering performance and improved responsive card and footer layouts.
+- Improved hook safety with an `isFirstPackage` guard and proper logging.
+- Removed the overly broad `firebase` DNS block.
 
-### Location, Environmental Sensors & Telemetry
-- **Barometer, Elevation & Magnetometer Coupling**: Automatic local terrain altitude resolution paired with physically derived barometric pressure (hPa) and geomagnetic compass / rotation alignment coupled to the live movement vector.
-- **Kinematic Motion & Full Environment Coherence**: Physically calibrated velocity and heading derivation coupled with accelerometer, gyroscope, and step-counter streams, plus consistent GNSS, NMEA, Wi-Fi, and cellular telemetry alignment.
-- **Live Telemetry Inspector & Diagnostics Export**: Real-time diagnostics panel in Settings (framework API status, live sequence counter, coordinates, speed, heading, altitude/barometer, simulated satellite count), 1-tap PII-free support diagnostics export for Telegram, and dismissible map alerts when jumping across timezones.
-- **Intelligent Auto-Pause Standby**: Optional automatic pause when the screen locks and seamless resume upon unlock to prevent unintended movement drift.
+## [2.0] - Unreleased
 
-### Security, Privacy & Integrity
-- **Verified Updates & Release Integrity**: Enforced signing-certificate verification, anti-downgrade protection, and strict HTTPS host validation for in-app updates — fully compatible with Root, Magisk/KernelSU, and Xposed environments.
-- **Hardened Storage & Metadata Sanitization**: Encrypted local credential storage with backup exclusion, isolated configuration boundaries, and automatic stripping of mock indicators and provider metadata extras across outgoing location updates.
-- **Backend & Access Hardening**: Tightened server-side authorization rules, role guards, presence privacy isolation, and moderation audit integrity.
+### Added
+- Added full support for **Solid Explorer 3.6.6+** and its modern Kotlin-based licensing system.
+- Added interception of `LicensingManager` and `LicenseDetails` to grant `LicenseState.PREMIUM_PRO`.
+- Added `FeatureGate` hooks to unlock premium features, including Folder Encryption, Storage Analyzer actions, and custom Icon Sets.
+- Added `BackendApi` cloud function (`getLicenseState`) response spoofing.
 
-> **Upgrade Note:** Please activate all necassary packages in LSposded scope and do a one-time device reboot is recommended after updating to **v5.0.0** so the updated system-level pipeline initializes cleanly.
+### Fixed
+- Fixed premium feature lockouts on Solid Explorer 3.6.6+ caused by the new singleton licensing flow.
+- Improved case-insensitive matching for ad and tracking domain blocking.
+
+### Changed
+- Updated Target SDK to Android 16 (API Level 36).
+- Synchronized `versionCode` (`200`) and `versionName` (`2.0`) across `build.gradle.kts` and `module.prop`.
+
+## [1.9] - 2025-02-23
+
+### Changed
+- Bumped version to `1.9` (`versionCode`: `10`).
+- Updated Solid Explorer 3.6.6+ hooks and compatibility optimizations.
+
+## [1.7] - 2025-02-23
+
+### Added
+- Added full support for **Solid Explorer 3.6.6+** and its modern Kotlin-based licensing system.
+- Added interception of `LicensingManager` and `LicenseDetails` to grant `LicenseState.PREMIUM_PRO`.
+- Added `FeatureGate` hooks to unlock premium features, including Folder Encryption, Storage Analyzer actions, and custom Icon Sets.
+- Added `BackendApi` cloud function (`getLicenseState`) response spoofing.
+
+### Fixed
+- Fixed premium feature lockouts on Solid Explorer 3.6.6+ caused by the new singleton licensing flow.
+- Improved case-insensitive matching for ad and tracking domain blocking.
+
+### Changed
+- Updated Target SDK to Android 16 (API Level 36).
+- Synchronized `versionCode` (`8`) and `versionName` (`1.7`) across `build.gradle.kts` and `module.prop`.
+
+## [1.6] - Unreleased
+
+### Added
+- Added support for **libxposed API 102**.
+- Added a modern Jetpack Compose UI featuring a 3D Status Card and Matrix Background.
+- Added GitHub repository statistics display.
+
+## [1.5] - Unreleased
+
+### Added
+- Added privacy protection through session-based fake `ANDROID_ID` and `Build.SERIAL` generation.
+- Added network-level ad blocking by hooking `InetAddress.getAllByName`.
+
+## [1.0] - Unreleased
+
+### Added
+- Initial release with legacy `SELicenseManager` method interception.
